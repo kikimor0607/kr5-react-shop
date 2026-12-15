@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:pages": "SHOP_BASE=/kr5-react-shop/ vite build && node scripts/prepare-pages.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

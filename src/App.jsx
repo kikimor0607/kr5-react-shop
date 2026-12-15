@@ -4,11 +4,11 @@ import Header from './components/Header';
 import useLocalStorage from './hooks/useLocalStorage';
 import AboutPage from './pages/AboutPage';
 import CartPage from './pages/CartPage';
-import CatalogPage from './pages/CatalogPage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProductPage from './pages/ProductPage';
 
+const CatalogPage = lazy(() => import('./pages/CatalogPage'));
 const OrderPage = lazy(() => import('./pages/OrderPage'));
 const emptyCart = [];
 const validCart = value => Array.isArray(value) && value.every(item =>
@@ -53,16 +53,16 @@ export default function App() {
     <Header count={count} />
     <main className="wrap" id="main">
       <Suspense fallback={<p role="status">Загружаем страницу…</p>}>
-      <Routes>
-        <Route path="/" element={<HomePage onAdd={addProduct} />} />
-        <Route path="/catalog" element={<CatalogPage onAdd={addProduct} />} />
-        <Route path="/catalog/:productId" element={<ProductPage onAdd={addProduct} />} />
-        <Route path="/product/:id" element={<ProductPage onAdd={addProduct} />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/order" element={<OrderPage items={items} />} />
-        <Route path="/cart" element={<CartPage items={items} changeQuantity={changeQuantity} clear={() => setItems(emptyCart)} />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<HomePage onAdd={addProduct} />} />
+          <Route path="/catalog" element={<CatalogPage onAdd={addProduct} />} />
+          <Route path="/catalog/:productId" element={<ProductPage onAdd={addProduct} />} />
+          <Route path="/product/:id" element={<ProductPage onAdd={addProduct} />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/order" element={<OrderPage items={items} />} />
+          <Route path="/cart" element={<CartPage items={items} changeQuantity={changeQuantity} clear={() => setItems(emptyCart)} />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </Suspense>
     </main>
     <div className="toast" role="status">{cartStatus?.text}</div>
