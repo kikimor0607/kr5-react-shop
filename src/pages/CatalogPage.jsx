@@ -13,7 +13,7 @@ export default function CatalogPage({ onAdd }) {
     setFilters(current => ({ ...current, [name]: value }));
   }
   return <section id="catalog">
-    <h2>Каталог</h2>
+    <h1>Каталог</h1>
     <CatalogControls filters={filters} onChange={changeFilter} onReset={() => setFilters(initialFilters)} />
     <p className="muted" role="status">Найдено товаров: {visible.length}</p>
     <ProductList products={visible} onAdd={onAdd} />
