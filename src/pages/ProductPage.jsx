@@ -1,12 +1,16 @@
 import { Link, useParams } from 'react-router-dom';
-import { products } from '../data/products';
+import { getProductById } from '../api/productsApi';
+import useRequest from '../hooks/useRequest';
+import RequestStatus from '../components/RequestStatus';
 import { CATEGORY_LABELS } from '../data/categories';
 import { finalPrice, formatPrice, productPhoto } from '../utils/productUtils';
 import NotFoundPage from './NotFoundPage';
 
 export default function ProductPage({ onAdd }) {
   const { productId, id } = useParams();
-  const product = products.find(item => String(item.id) === (productId ?? id));
+  const request = useRequest(getProductById, productId ?? id);
+  if (request.isLoading || request.error) return <RequestStatus {...request} />;
+  const product = request.data;
   if (!product) return <NotFoundPage product />;
   return <ProductDetails product={product} onAdd={onAdd} />;
 }

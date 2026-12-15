@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import ProductList from '../components/ProductList';
-import { products } from '../data/products';
+import { getProducts } from '../api/productsApi';
+import useRequest from '../hooks/useRequest';
+import RequestStatus from '../components/RequestStatus';
 import { asset } from '../utils/productUtils';
 
 export default function HomePage({ onAdd }) {
+  const request = useRequest(getProducts);
   return <>
     <section className="hero">
       <div>
@@ -14,6 +17,6 @@ export default function HomePage({ onAdd }) {
       </div>
       <img src={asset('images/hero-960.webp')} alt="Чашка кофе и жареные зёрна" width="960" height="720" />
     </section>
-    <section><h2>Выбор для дома</h2><ProductList products={products.filter(product => product.isAvailable).slice(0, 3)} onAdd={onAdd} /></section>
+    <section><h2>Выбор для дома</h2><RequestStatus {...request} />{request.data && <ProductList products={request.data.filter(product => product.isAvailable).slice(0, 3)} onAdd={onAdd} />}</section>
   </>;
 }
