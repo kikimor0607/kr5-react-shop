@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { finalPrice, formatPrice } from '../utils/productUtils';
+import { calculateCart, finalPrice, formatPrice } from '../utils/productUtils';
 
 export default function CartPage({ items, changeQuantity, clear }) {
   const [promo, setPromo] = useState('');
   const [applied, setApplied] = useState(false);
   const [promoError, setPromoError] = useState('');
-  const subtotal = items.reduce((sum, { product, quantity }) => sum + finalPrice(product) * quantity, 0);
-  const discount = applied && subtotal >= 1500 ? Math.round(subtotal * 0.1) : 0;
+  const { subtotal, discount, total } = calculateCart(items, applied ? 'FIRST10' : '');
 
   function applyPromo(event) {
     event.preventDefault();
@@ -43,7 +42,7 @@ export default function CartPage({ items, changeQuantity, clear }) {
           <p className="muted small promo-hint">FIRST10 даёт 10% от 1500 ₽.</p>
           {promoError && <p className="field-error" role="status">{promoError}</p>}
           {applied && <p role="status">{discount ? `Скидка: ${formatPrice(discount)}` : 'Промокод применится от 1500 ₽.'}</p>}
-          <p className="price" aria-label="Сумма со скидкой">{formatPrice(subtotal - discount)}</p>
+          <p className="price" aria-label="Сумма со скидкой">{formatPrice(total)}</p>
           <Link className="button" to={`/order${discount ? '?promo=FIRST10' : ''}`}>Перейти к заявке</Link>
         </div>
       </div>}

@@ -19,3 +19,9 @@ export function filterProducts(products, { search, category, sort }) {
   if (sort === 'title') results.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
   return results;
 }
+
+export function calculateCart(items, promoCode = '') {
+  const subtotal = items.reduce((sum, { product, quantity }) => sum + finalPrice(product) * quantity, 0);
+  const discount = promoCode === 'FIRST10' && subtotal >= 1500 ? Math.round(subtotal * 0.1) : 0;
+  return { subtotal, discount, total: subtotal - discount };
+}
