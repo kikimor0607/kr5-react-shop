@@ -1,5 +1,5 @@
 {
-  "name": "kr5-react-shop",
+  "name": "kr5-vue-shop",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -9,17 +9,12 @@
     "preview": "vite preview",
     "build:pages": "SHOP_BASE=/kr5-react-shop/ vite build && node scripts/prepare-pages.mjs"
   },
-  "dependencies": {
-    "@emotion/react": "11.14.0",
-    "@emotion/styled": "11.14.1",
-    "@mui/icons-material": "9.6.0",
-    "@mui/material": "9.6.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "react-router-dom": "7.18.7"
-  },
   "devDependencies": {
-    "@vitejs/plugin-react": "5.2.0",
+    "@vitejs/plugin-vue": "6.1.1",
     "vite": "7.3.6"
+  },
+  "dependencies": {
+    "vue": "3.5.47",
+    "vue-router": "4.6.5"
   }
 }

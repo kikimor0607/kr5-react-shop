@@ -24,7 +24,7 @@ main.wrap { padding-block: 2rem 3rem; min-height: 65vh; }
 .brand { font: bold 1.55rem Georgia, serif; text-decoration: none; }
 .brand img { width: 30px; background: #f1dfca; border-radius: 50%; }
 .nav a { padding: .25rem .4rem; text-decoration: none; }
-.nav a:hover, .nav a.active { text-decoration: underline; text-underline-offset: .35rem; }
+.nav a:hover, .nav a.router-link-active { text-decoration: underline; text-underline-offset: .35rem; }
 .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem; border-radius: 1rem; overflow: hidden; background: #eadbca; }
 .hero > div { padding: clamp(1.2rem, 4vw, 3rem); }
 .hero img { width: 100%; height: 100%; max-height: 410px; object-fit: cover; }
@@ -47,7 +47,7 @@ del { font-size: .9rem; font-weight: 400; }
 }
 .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: .75rem; align-items: end; margin-bottom: 1rem; }
 .controls label, .field { display: grid; gap: .35rem; }
-.field input { min-width: 0; width: 100%; padding: .6rem; border: 1px solid #9c8b7b; border-radius: .4rem; background: #fffdf9; color: inherit; }
+.field :is(input, select, textarea) { min-width: 0; width: 100%; padding: .6rem; border: 1px solid #9c8b7b; border-radius: .4rem; background: #fffdf9; color: inherit; }
 .panel { padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); background: #fffdf9; border-radius: .9rem; }
 .order-panel { max-width: 680px; }
 .order-form { display: grid; gap: 1rem; }
@@ -74,4 +74,10 @@ footer { background: #281c16; color: #fff7ec; }
 .order-form fieldset { display: grid; gap: 1rem; min-width: 0; border: 0; margin: 0; padding: 0; }
 .order-summary { padding: .6rem 1rem; margin-bottom: 1rem; background: #f7f3ed; border-radius: .5rem; }
 
-.cart-link { display: inline-flex; align-items: center; gap: .35rem; }
+.top { background: #281c16; color: #fff7ec; }
+.detail-specs { margin-top: 1rem; }
+.order-panel h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.field [aria-invalid="true"] { border-color: #a4251b; }
+.notice { padding: .8rem 1rem; margin-block: 1rem; border: 1px solid var(--line); border-radius: .5rem; background: #fffdf9; }
+.notice-error { color: #8a1b16; background: #fff0ec; }
+.notice-success { color: #24482f; background: #e9f4e8; }
