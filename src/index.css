@@ -19,7 +19,6 @@ h3 { font-size: 1.13rem; }
 section + section { margin-top: 2rem; }
 .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
 main.wrap { padding-block: 2rem 3rem; min-height: 65vh; }
-.top { background: #281c16; color: #fff7ec; }
 .header-inner, .nav, .brand, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
 .header-inner { justify-content: space-between; padding-block: .9rem; }
 .brand { font: bold 1.55rem Georgia, serif; text-decoration: none; }
@@ -48,13 +47,12 @@ del { font-size: .9rem; font-weight: 400; }
 }
 .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: .75rem; align-items: end; margin-bottom: 1rem; }
 .controls label, .field { display: grid; gap: .35rem; }
-input, select, textarea { min-width: 0; width: 100%; padding: .6rem; border: 1px solid #9c8b7b; border-radius: .4rem; background: #fffdf9; color: inherit; }
+.field input { min-width: 0; width: 100%; padding: .6rem; border: 1px solid #9c8b7b; border-radius: .4rem; background: #fffdf9; color: inherit; }
 .panel { padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); background: #fffdf9; border-radius: .9rem; }
 .order-panel { max-width: 680px; }
 .order-form { display: grid; gap: 1rem; }
 .order-form button { justify-self: start; }
 .field-error { color: #a4251b; }
-.notice { padding: .8rem; margin-block: 1rem 0; background: #e9f4e8; border-radius: .4rem; color: #24552d; }
 .detail, .cart-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 .detail { align-items: start; }
 .detail .card-photo { border-radius: .6rem; }
@@ -75,3 +73,5 @@ footer { background: #281c16; color: #fff7ec; }
 }
 .order-form fieldset { display: grid; gap: 1rem; min-width: 0; border: 0; margin: 0; padding: 0; }
 .order-summary { padding: .6rem 1rem; margin-bottom: 1rem; background: #f7f3ed; border-radius: .5rem; }
+
+.cart-link { display: inline-flex; align-items: center; gap: .35rem; }

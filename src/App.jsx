@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import useLocalStorage from './hooks/useLocalStorage';
@@ -7,9 +7,9 @@ import CartPage from './pages/CartPage';
 import CatalogPage from './pages/CatalogPage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
-import OrderPage from './pages/OrderPage';
 import ProductPage from './pages/ProductPage';
 
+const OrderPage = lazy(() => import('./pages/OrderPage'));
 const emptyCart = [];
 const validCart = value => Array.isArray(value) && value.every(item =>
   Number.isInteger(item?.product?.id) && typeof item.product.title === 'string' &&
@@ -52,6 +52,7 @@ export default function App() {
     <a className="skip" href="#main">К содержанию</a>
     <Header count={count} />
     <main className="wrap" id="main">
+      <Suspense fallback={<p role="status">Загружаем страницу…</p>}>
       <Routes>
         <Route path="/" element={<HomePage onAdd={addProduct} />} />
         <Route path="/catalog" element={<CatalogPage onAdd={addProduct} />} />
@@ -62,6 +63,7 @@ export default function App() {
         <Route path="/cart" element={<CartPage items={items} changeQuantity={changeQuantity} clear={() => setItems(emptyCart)} />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </Suspense>
     </main>
     <div className="toast" role="status">{cartStatus?.text}</div>
     <footer><div className="wrap footer-inner"><span>© 2026 Зерно · Бачинский Даниэль</span><Link to="/about">О магазине</Link></div></footer>
