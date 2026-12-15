@@ -1,10 +1,11 @@
 import Header from './components/Header';
-import { useState } from 'react';
+import useLocalStorage from './hooks/useLocalStorage';
+import OrderPage from './pages/OrderPage';
 import CatalogPage from './pages/CatalogPage';
 import { asset } from './utils/productUtils';
 
 export default function App() {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useLocalStorage('zerno-kr5-count', 0, Number.isInteger);
   return <>
     <Header count={count} />
     <main className="wrap" id="top">
@@ -13,6 +14,7 @@ export default function App() {
         <img src={asset('images/hero-960.webp')} alt="Чашка кофе и жареные зёрна" width="960" height="720" />
       </section>
       <CatalogPage onAdd={() => setCount(value => value + 1)} />
+      <OrderPage />
     </main>
   </>;
 }

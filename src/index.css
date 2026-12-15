@@ -49,3 +49,9 @@ del { font-size: .9rem; font-weight: 400; }
 .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: .75rem; align-items: end; margin-bottom: 1rem; }
 .controls label, .field { display: grid; gap: .35rem; }
 input, select, textarea { min-width: 0; width: 100%; padding: .6rem; border: 1px solid #9c8b7b; border-radius: .4rem; background: #fffdf9; color: inherit; }
+.panel { padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); background: #fffdf9; border-radius: .9rem; }
+.order-panel { max-width: 680px; }
+.order-form { display: grid; gap: 1rem; }
+.order-form button { justify-self: start; }
+.field-error { color: #a4251b; }
+.notice { padding: .8rem; margin-block: 1rem 0; background: #e9f4e8; border-radius: .4rem; color: #24552d; }
