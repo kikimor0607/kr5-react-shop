@@ -1,3 +1,5 @@
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { getProductById } from '../api/productsApi';
@@ -68,10 +70,10 @@ export default function OrderPage({ items = [] }) {
       <FormField name="email" label="Email" type="email" autoComplete="email" required value={formData.email} onChange={changeField} error={errors.email} />
       <FormField name="phone" label="Телефон" type="tel" autoComplete="tel" required value={formData.phone} onChange={changeField} error={errors.phone} />
       <FormField name="comment" label="Комментарий (необязательно)" multiline rows={3} maxLength={500} value={formData.comment} onChange={changeField} error={errors.comment} />
-      <button className="button" type="submit" disabled={invalidSelection || (productId !== null && !selection.data)}>{status === 'sending' ? 'Отправляем…' : 'Отправить заявку'}</button>
+      <Button variant="contained" disableElevation type="submit" disabled={invalidSelection || (productId !== null && !selection.data)}>{status === 'sending' ? 'Отправляем…' : 'Отправить заявку'}</Button>
       </fieldset>
     </form>
-    {status === 'error' && <p className="field-error" role="alert">Не удалось отправить заявку. Попробуйте ещё раз.</p>}
-    {status === 'success' && <p className="notice" role="status">Заявка принята в демонстрационном режиме.</p>}
+    {status === 'error' && <Alert severity="error" sx={{ mt: 2 }}>Не удалось отправить заявку. Попробуйте ещё раз.</Alert>}
+    {status === 'success' && <Alert severity="success" role="status" sx={{ mt: 2 }}>Заявка принята в демонстрационном режиме.</Alert>}
   </section>;
 }
