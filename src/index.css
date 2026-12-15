@@ -55,3 +55,21 @@ input, select, textarea { min-width: 0; width: 100%; padding: .6rem; border: 1px
 .order-form button { justify-self: start; }
 .field-error { color: #a4251b; }
 .notice { padding: .8rem; margin-block: 1rem 0; background: #e9f4e8; border-radius: .4rem; color: #24552d; }
+.detail, .cart-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.detail { align-items: start; }
+.detail .card-photo { border-radius: .6rem; }
+.detail h1 { font-size: clamp(1.7rem, 4vw, 2.7rem); }
+.specs { border-collapse: collapse; width: 100%; }
+.specs th, .specs td { padding: .6rem; border-bottom: 1px solid var(--line); text-align: left; }
+.cart-layout { grid-template-columns: 1.5fr 1fr; align-items: start; }
+.cart-list { list-style: none; margin: 0; }
+.cart-list li + li { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+.promo-hint { margin-top: .8rem; }
+footer { background: #281c16; color: #fff7ec; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-block: 1.25rem; }
+.skip { position: absolute; transform: translateY(-150%); padding: .6rem; background: white; z-index: 3; }
+.skip:focus { transform: none; }
+.toast:not(:empty) { position: fixed; inset: auto 1rem 1rem auto; padding: .8rem 1rem; background: #281c16; color: white; border-radius: .5rem; max-width: calc(100% - 2rem); z-index: 2; }
+@media (max-width: 700px) {
+  .detail, .cart-layout { grid-template-columns: 1fr; }
+}
