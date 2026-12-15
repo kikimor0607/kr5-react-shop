@@ -46,3 +46,6 @@ del { font-size: .9rem; font-weight: 400; }
   .hero { grid-template-columns: 1fr; }
   .hero img { max-height: 245px; }
 }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: .75rem; align-items: end; margin-bottom: 1rem; }
+.controls label, .field { display: grid; gap: .35rem; }
+input, select, textarea { min-width: 0; width: 100%; padding: .6rem; border: 1px solid #9c8b7b; border-radius: .4rem; background: #fffdf9; color: inherit; }
